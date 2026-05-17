@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAYA ALLURE | Live Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://js.paystack.co/v2/inline.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+</head>
+<body class="bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 selection:bg-orange-500 selection:text-black min-h-screen transition-colors duration-300">
+    
+    <nav class="bg-white/90 dark:bg-neutral-900/90 backdrop-blur-md border-b border-neutral-200 dark:border-neutral-800 p-4 sticky top-0 z-50 shadow-md transition-colors duration-300">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <h1 class="text-2xl font-black tracking-tighter text-neutral-900 dark:text-white uppercase">
+                    ELITE <span class="text-orange-500">STORE</span>
+                </h1>
+                
+                <button id="themeToggleBtn" class="flex items-center justify-center p-2 rounded-xl bg-neutral-100 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-orange-500 hover:text-orange-600 dark:hover:text-white shadow-inner transition focus:outline-none">
+                    <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
+                </button>
+            </div>
+            
+            <div class="flex gap-4 items-center">
+                <button onclick="location.reload()" class="text-xs bg-neutral-200 dark:bg-neutral-800 px-3 py-1.5 rounded-lg text-neutral-600 dark:text-neutral-400 hover:bg-neutral-300 dark:hover:bg-neutral-700 hover:text-neutral-900 dark:hover:text-white font-medium transition">Force Sync</button>
+                
+                <button id="viewCart" class="relative p-2 text-neutral-500 dark:text-neutral-400 hover:text-orange-500 transition focus:outline-none">
+                    <i class="fa-solid fa-cart-shopping text-2xl"></i>
+                    <span id="cartCount" class="absolute -top-1 -right-2 bg-orange-500 text-black text-[10px] font-black rounded-full h-5 w-5 flex items-center justify-center border-2 border-white dark:border-neutral-900 shadow-md">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- <header class="relative bg-neutral-950 text-white overflow-hidden mb-8 shadow-lg w-full left-0 right-0 border-b border-neutral-800">
+        <div class="absolute inset-0 bg-cover bg-center opacity-90" 
+             style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80');">
+        </div>
+        
+        <div class="absolute inset-0 bg-gradient-to-b from-neutral-950/60 via-neutral-950/80 to-neutral-950"></div>
+        
+        <div class="relative max-w-4xl mx-auto text-center px-6 py-16 md:py-24 z-10">
+            <span class="inline-block bg-orange-500/10 text-orange-500 font-bold text-xs uppercase tracking-widest px-3 py-1 rounded-full mb-4 border border-orange-500/30 animate-pulse">
+                New Season Arrivals
+            </span>
+            <h2 class="text-4xl md:text-5xl font-black tracking-tight leading-tight mb-4 text-white">
+                Elevate Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">Lifestyle Code</span>
+            </h2>
+            <p class="text-neutral-400 text-base md:text-lg max-w-xl mx-auto font-normal">
+                Explore authentic products managed entirely in real-time, built for instant shipping across Nigeria.
+            </p>
+        </div>
+    </header> -->
+
+    <!-- <header class="relative bg-neutral-950 text-white overflow-hidden mb-8 shadow-lg w-full left-0 right-0 border-b border-neutral-800">
+        <div class="absolute inset-0 bg-cover bg-center opacity-45" 
+             style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80');">
+        </div>
+        
+        <div class="absolute inset-0 bg-gradient-to-b from-neutral-950/30 via-neutral-950/60 to-neutral-950"></div>
+        
+        <div class="relative max-w-4xl mx-auto text-center px-6 py-16 md:py-24 z-10">
+            <span class="inline-block bg-orange-500/10 text-orange-500 font-bold text-xs uppercase tracking-widest px-3 py-1 rounded-full mb-4 border border-orange-500/30">
+                New Season Arrivals
+            </span>
+            <h2 class="text-4xl md:text-5xl font-black tracking-tight leading-tight mb-4 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+                Elevate Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">Lifestyle Code</span>
+            </h2>
+            <p class="text-neutral-200 text-base md:text-lg max-w-xl mx-auto font-normal drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+                Explore authentic products managed entirely in real-time, built for instant shipping across Nigeria.
+            </p>
+        </div>
+    </header> -->
+
+        <header class="relative bg-neutral-950 text-white overflow-hidden mb-8 shadow-lg w-full left-0 right-0 border-b border-neutral-800">
+        <div class="absolute inset-0 bg-cover bg-center opacity-45" 
+             style="background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80');">
+        </div>
+        
+        <div class="absoluteinset-0 bg-gradient-to-b from-neutral-950/30 via-neutral-950/60 to-neutral-950"></div>
+        
+        <div class="relative m ax-w-4xl mx-auto text-center px-6 py-16 md:py-24 z-10">
+            <span class="inline-block bg-orange-500/10 text-orange-500 font-bold text-xs uppercase tracking-widest px-3 py-1 rounded-full mb-4 border border-orange-500/30">
+                New Season Arrivals
+            </span>
+            <h2 class="text-4xl md:text-5xl font-black tracking-tight leading-tight mb-4 text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+                Elevate Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">Lifestyle Code</span>
+            </h2>
+            <p class="text-neutral-200 text-base md:text-lg max-w-xl mx-auto font-normal drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+                Explore authentic products managed entirely in real-time, built for instant shipping across Nigeria.
+            </p>
+        </div>
+    </header>
+
+    <div class="max-w-md mx-auto relative group mb-12 px-6 sm:px-0">
+        <div class="absolute inset-y-0 left-0 pl-4 sm:pl-4 flex items-center pointer-events-none text-neutral-400 dark:text-neutral-500 group-focus-within:text-orange-500 transition">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <input type="text" id="storeSearchInput" placeholder="Search product names..." class="w-full pl-11 pr-4 py-3.5 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white rounded-2xl border border-neutral-200 dark:border-neutral-800 focus:ring-4 focus:ring-orange-500/10 focus:border-orange-500 outline-none shadow-sm dark:shadow-inner font-medium placeholder:text-neutral-400 dark:placeholder:text-neutral-500 text-sm transition">
+    </div>
+
+    <main class="max-w-6xl mx-auto px-6 pb-24">
+        <div id="loader" class="text-center py-20 text-neutral-500 animate-pulse">
+            <div class="text-4xl mb-3 text-orange-500"><i class="fa-solid fa-circle-notch animate-spin"></i></div>
+            <p class="text-sm font-medium">Connecting to secure store channels...</p>
+        </div>
+        
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </main>
+
+    <div id="cartDrawer" class="fixed inset-0 bg-black/80 hidden z-[60] backdrop-blur-sm flex justify-end">
+        <div class="bg-white dark:bg-neutral-900 w-full max-w-md p-6 shadow-2xl h-full flex flex-col transition-all duration-300 transform border-l border-neutral-200 dark:border-neutral-800">
+            
+            <div class="flex justify-between items-center pb-4 border-b border-neutral-200 dark:border-neutral-800">
+                <div class="flex items-center gap-2">
+                    <i id="backToCartBtn" class="fa-solid fa-arrow-left text-xl cursor-pointer text-neutral-400 dark:text-neutral-500 hover:text-orange-500 hidden pr-2"></i>
+                    <h2 id="drawerTitle" class="text-xl font-black text-neutral-900 dark:text-white">Your Cart Bag</h2>
+                </div>
+                <button id="closeCart" class="text-neutral-400 dark:text-neutral-500 hover:text-neutral-900 dark:hover:text-white text-2xl focus:outline-none">&times;</button>
+            </div>
+            
+            <div id="cartItemsView" class="flex-grow flex flex-col justify-between overflow-hidden">
+                <div id="cartItems" class="flex-grow space-y-4 overflow-y-auto pt-4 pr-1"></div>
+                
+                <div class="border-t border-neutral-200 dark:border-neutral-800 pt-4 mt-4 bg-white dark:bg-neutral-900">
+                    <div class="flex justify-between items-baseline text-lg font-bold mb-4">
+                        <span class="text-neutral-400 dark:text-neutral-500 text-sm">Estimated Total:</span>
+                        <span id="totalPrice" class="text-2xl font-black text-orange-500">₦0</span>
+                    </div>
+                    <button id="proceedToCheckoutBtn" class="w-full bg-orange-500 text-black py-4 rounded-xl font-black hover:bg-orange-600 transition tracking-wide shadow-lg flex items-center justify-center gap-2">
+                        Proceed to Checkout <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="checkoutFormView" class="hidden flex-grow flex flex-col justify-between overflow-hidden">
+                <form id="shippingForm" class="flex-grow overflow-y-auto pt-4 pr-1 space-y-4">
+                    <p class="text-xs font-bold uppercase tracking-wider text-orange-500 mb-2">Delivery & Invoicing Logs</p>
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-500 dark:text-neutral-400 mb-1">FULL NAME</label>
+                        <input type="text" id="shipName" placeholder="John Doe" class="w-full p-3 bg-neutral-100 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-white rounded-xl text-sm focus:border-orange-500 outline-none transition" required />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-500 dark:text-neutral-400 mb-1">EMAIL ADDRESS</label>
+                        <input type="email" id="shipEmail" placeholder="johndoe@example.com" class="w-full p-3 bg-neutral-100 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-white rounded-xl text-sm focus:border-orange-500 outline-none transition" required />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-neutral-500 dark:text-neutral-400 mb-1">PHONE NUMBER</label>
+                        <input type="tel" id="shipPhone" placeholder="08012345678" class="w-full p-3 bg-neutral-100 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-white rounded-xl text-sm focus:border-orange-500 outline-none transition" required />
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-neutral-500 dark:text-neutral-400 mb-1">STATE</label>
+                            <input type="text" id="shipState" placeholder="Lagos" class="w-full p-3 bg-neutral-100 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-white rounded-xl text-sm focus:border-orange-500 outline-none transition" required />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-neutral-500 dark:text-neutral-400 mb-1">TOWN / CITY</label>
+                            <input type="text" id="shipCity" placeholder="Ikeja" class="w-full p-3 bg-neutral-100 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-white rounded-xl text-sm focus:border-orange-500 outline-none transition" required />
+                        </div>
+                    </div>
+                </form>
+
+                <div class="border-t border-neutral-200 dark:border-neutral-800 pt-4 bg-white dark:bg-neutral-900">
+                    <div class="flex justify-between items-center mb-3 px-1">
+                        <span class="text-xs font-bold text-neutral-400 dark:text-neutral-500 uppercase">Amount Due:</span>
+                        <span id="checkoutTotalDisplay" class="text-xl font-black text-neutral-900 dark:text-white">₦0</span>
+                    </div>
+                    <button id="paystackSubmitBtn" class="w-full bg-emerald-600 text-white py-4 rounded-xl font-black tracking-wide text-base hover:bg-emerald-500 transition shadow-lg flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-sm"></i> PAY WITH PAYSTACK
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, doc, setDoc, addDoc, runTransaction } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAjRU9aXpdd9DncXWCjlkteHesFfgXGiLo",
+            authDomain: "commerce-m.firebaseapp.com",
+            projectId: "commerce-m",
+            storageBucket: "commerce-m.firebasestorage.app",
+            messagingSenderId: "1045897758866",
+            appId: "1:1045897758866:web:32a4293ba67af4c3493e4b",
+            measurementId: "G-9VLC66S4KJ"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        
+        const sessionID = localStorage.getItem('maya_session') || "cust_" + Math.random().toString(36).substring(7);
+        localStorage.setItem('maya_session', sessionID);
+
+        let cart = JSON.parse(localStorage.getItem('maya_cart')) || [];
+        let dbProductsSnapshot = {}; 
+        let currentSearchQuery = "";
+
+        // Core Theme Switcher Logic
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.add('light');
+            document.documentElement.classList.remove('dark');
+            themeIcon.className = "fa-solid fa-sun text-sm";
+        } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+            themeIcon.className = "fa-solid fa-moon text-sm";
+        }
+
+        themeToggleBtn.onclick = () => {
+            if (document.documentElement.classList.contains('light')) {
+                document.documentElement.classList.remove('light');
+                document.documentElement.classList.add('dark');
+                themeIcon.className = "fa-solid fa-moon text-sm";
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+                themeIcon.className = "fa-solid fa-sun text-sm";
+                localStorage.setItem('theme', 'light');
+            }
+            renderProductGrid(); // Re-render to ensure components re-align
+        };
+
+        const loadProducts = () => {
+            onSnapshot(collection(db, "products"), (snap) => {
+                dbProductsSnapshot = {};
+                snap.forEach((docSnap) => {
+                    dbProductsSnapshot[docSnap.id] = docSnap.data();
+                });
+                renderProductGrid();
+            });
+        };
+
+        const renderProductGrid = () => {
+            const grid = document.getElementById('productGrid');
+            const loader = document.getElementById('loader');
+            
+            const productIds = Object.keys(dbProductsSnapshot);
+            
+            if (productIds.length === 0) {
+                loader.innerHTML = "No products found in store inventory.";
+                loader.classList.remove('hidden');
+                grid.innerHTML = "";
+                return;
+            }
+
+            const filteredIds = productIds.filter(id => {
+                const name = dbProductsSnapshot[id].name.toLowerCase();
+                return name.includes(currentSearchQuery.toLowerCase());
+            });
+
+            loader.classList.add('hidden');
+            grid.innerHTML = "";
+
+            if (filteredIds.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-neutral-400 dark:text-neutral-500 text-sm">No products match your search query "${currentSearchQuery}"</div>`;
+                return;
+            }
+            
+            filteredIds.forEach((id) => {
+                const p = dbProductsSnapshot[id];
+                const isOutOfStock = p.stock <= 0;
+                const cartItem = cart.find(item => item.id === id);
+                const currentCartQty = cartItem ? cartItem.quantity : 0;
+                
+                let quantityControlsHTML = '';
+                if (!isOutOfStock && currentCartQty > 0) {
+                    quantityControlsHTML = `
+                        <div class="flex items-center justify-start gap-2 mb-2">
+                            <span class="text-xs font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider">QTY:</span>
+                            <div class="flex items-center bg-neutral-100 dark:bg-neutral-950 rounded-lg px-1.5 py-1 border border-neutral-200 dark:border-neutral-800 shadow-sm">
+                                <button data-id="${id}" class="grid-minus-btn text-orange-500 hover:text-red-500 font-extrabold px-2 text-xs transition focus:outline-none">-</button>
+                                <span class="text-xs font-black text-neutral-800 dark:text-neutral-200 min-w-[20px] text-center">${currentCartQty}</span>
+                                <button data-id="${id}" class="grid-plus-btn text-orange-500 hover:text-white dark:hover:text-white font-extrabold px-2 text-xs transition focus:outline-none" ${currentCartQty >= p.stock ? 'disabled style="opacity: 0.2; cursor: not-allowed;"' : ''}>+</button>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    quantityControlsHTML = `<div class="h-[26px] mb-2"></div>`;
+                }
+
+                const card = `
+                    <div class="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-850 rounded-2xl overflow-hidden hover:border-neutral-400 dark:hover:border-neutral-700 transition-all duration-300 p-3 flex flex-col justify-between relative group shadow-md dark:shadow-lg">
+                        <div>
+                            <div class="overflow-hidden rounded-xl mb-3 bg-neutral-100 dark:bg-neutral-950 relative aspect-square w-full border border-neutral-200 dark:border-neutral-800">
+                                <img src="${p.imageUrl}" class="h-full w-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/400x400?text=No+Image'">
+                                ${isOutOfStock ? '<span class="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-black px-2 py-0.5 rounded-md shadow">SOLD OUT</span>' : ''}
+                            </div>
+                            <h3 class="font-bold text-neutral-800 dark:text-neutral-200 text-sm tracking-tight line-clamp-1 mb-0.5">${p.name}</h3>
+                            <p class="text-[11px] text-neutral-400 dark:text-neutral-500 mb-3">Available Units: ${isOutOfStock ? '0' : p.stock}</p>
+                        </div>
+                        <div>
+                            <p class="text-orange-500 font-black text-base mb-2">₦${p.price.toLocaleString()}</p>
+                            
+                            ${quantityControlsHTML}
+                            
+                            <button 
+                                data-id="${id}" 
+                                data-name="${p.name}" 
+                                data-price="${p.price}" 
+                                data-image="${p.imageUrl}"
+                                class="add-to-cart-btn w-full py-2.5 rounded-xl font-bold transition text-xs tracking-wide shadow-sm flex items-center justify-center gap-1.5 ${isOutOfStock ? 'bg-neutral-200 dark:bg-neutral-800 text-neutral-400 dark:text-neutral-600 cursor-not-allowed' : 'bg-orange-500 text-black hover:bg-orange-600'}"
+                                ${isOutOfStock ? 'disabled' : ''}>
+                                <i class="fa-solid fa-plus text-[10px]"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                btn.onclick = (e) => {
+                    const target = e.currentTarget;
+                    addToCart(
+                        target.getAttribute('data-id'),
+                        target.getAttribute('data-name'),
+                        Number(target.getAttribute('data-price')),
+                        target.getAttribute('data-image')
+                    );
+                };
+            });
+
+            document.querySelectorAll('.grid-plus-btn').forEach(btn => {
+                btn.onclick = (e) => changeQuantity(e.currentTarget.getAttribute('data-id'), 1);
+            });
+
+            document.querySelectorAll('.grid-minus-btn').forEach(btn => {
+                btn.onclick = (e) => changeQuantity(e.currentTarget.getAttribute('data-id'), -1);
+            });
+
+            updateCartCountDisplay();
+        };
+
+        function addToCart(id, name, price, imageUrl) {
+            const liveStock = dbProductsSnapshot[id]?.stock || 0;
+            if (liveStock <= 0) return;
+
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                if (existingItem.quantity >= liveStock) {
+                    alert(`In-store limits reached. Only ${liveStock} units available.`);
+                    return;
+                }
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, name, price, imageUrl, quantity: 1 });
+            }
+            syncCartState();
+        }
+
+        function changeQuantity(id, change) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+
+            const liveStock = dbProductsSnapshot[id]?.stock || 0;
+            const newQuantity = item.quantity + change;
+
+            if (newQuantity > liveStock) {
+                alert(`In-store limits reached. Only ${liveStock} units available.`);
+                return;
+            }
+
+            if (newQuantity <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            } else {
+                item.quantity = newQuantity;
+            }
+            syncCartState();
+        }
+
+        async function syncCartState() {
+            localStorage.setItem('maya_cart', JSON.stringify(cart));
+            renderProductGrid(); 
+            updateCartUI();
+            
+            await setDoc(doc(db, "active_carts", sessionID), {
+                items: cart,
+                total: cart.reduce((s, i) => s + (i.price * i.quantity), 0),
+                lastActive: new Date()
+            });
+        }
+
+        function updateCartCountDisplay() {
+            document.getElementById('cartCount').innerText = cart.length;
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById('cartItems');
+            const calculatedTotal = cart.reduce((s, i) => s + (i.price * i.quantity), 0);
+            
+            document.getElementById('totalPrice').innerText = "₦" + calculatedTotal.toLocaleString();
+            document.getElementById('checkoutTotalDisplay').innerText = "₦" + calculatedTotal.toLocaleString();
+
+            if(cart.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-20 text-neutral-400 dark:text-neutral-500">
+                        <i class="fa-solid fa-basket-shopping text-4xl mb-2 text-neutral-300 dark:text-neutral-700"></i>
+                        <p class="text-xs font-medium">Your shopping bag is completely empty</p>
+                    </div>`;
+                return;
+            }
+
+            list.innerHTML = cart.map(i => {
+                const liveStock = dbProductsSnapshot[i.id]?.stock || i.quantity;
+                return `
+                    <div class="flex items-center gap-3 p-3 bg-neutral-50 dark:bg-neutral-950 rounded-2xl border border-neutral-200 dark:border-neutral-800 relative animate-fadeIn">
+                        <img src="${i.imageUrl}" class="w-14 h-14 object-cover rounded-xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm">
+                        <div class="flex-grow pr-4">
+                            <h4 class="text-xs font-bold text-neutral-800 dark:text-neutral-200 line-clamp-1 mb-0.5">${i.name}</h4>
+                            <p class="text-xs font-black text-orange-500 mb-1.5">₦${(i.price * i.quantity).toLocaleString()} <span class="text-[10px] text-neutral-400 dark:text-neutral-500 font-normal">(*${i.quantity} at ₦${i.price.toLocaleString()})</span></p>
+                            
+                            <div class="flex items-center gap-2">
+                                <button data-id="${i.id}" class="drawer-minus-btn bg-white dark:bg-neutral-900 hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 text-neutral-800 dark:text-neutral-300 rounded-lg h-6 w-6 flex items-center justify-center font-bold text-xs shadow-sm transition focus:outline-none">-</button>
+                                <span class="text-xs font-bold w-4 text-center text-neutral-800 dark:text-neutral-200">${i.quantity}</span>
+                                <button data-id="${i.id}" class="drawer-plus-btn bg-orange-500 hover:bg-orange-600 text-black rounded-lg h-6 w-6 flex items-center justify-center font-bold text-xs shadow-sm transition focus:outline-none" ${i.quantity >= liveStock ? 'disabled style="opacity: 0.3; cursor: not-allowed;" font-normal' : ''}>+</button>
+                            </div>
+                        </div>
+                        <button data-id="${i.id}" class="drawer-remove-btn text-neutral-400 dark:text-neutral-600 hover:text-red-500 text-xl p-1 absolute right-3 top-3 transition focus:outline-none">&times;</button>
+                    </div>
+                `;
+            }).join('');
+            
+            document.querySelectorAll('.drawer-plus-btn').forEach(btn => {
+                btn.onclick = (e) => changeQuantity(e.currentTarget.getAttribute('data-id'), 1);
+            });
+
+            document.querySelectorAll('.drawer-minus-btn').forEach(btn => {
+                btn.onclick = (e) => changeQuantity(e.currentTarget.getAttribute('data-id'), -1);
+            });
+
+            document.querySelectorAll('.drawer-remove-btn').forEach(btn => {
+                btn.onclick = (e) => {
+                    cart = cart.filter(item => item.id !== e.currentTarget.getAttribute('data-id'));
+                    syncCartState();
+                };
+            });
+        }
+
+        document.getElementById('storeSearchInput').oninput = (e) => {
+            currentSearchQuery = e.target.value;
+            renderProductGrid();
+        };
+
+        const showCartTab = () => {
+            document.getElementById('drawerTitle').innerText = "Your Cart Bag";
+            document.getElementById('backToCartBtn').classList.add('hidden');
+            document.getElementById('cartItemsView').classList.remove('hidden');
+            document.getElementById('checkoutFormView').classList.add('hidden');
+        };
+
+        const showCheckoutTab = () => {
+            if (cart.length === 0) return alert("Your cart is empty!");
+            document.getElementById('drawerTitle').innerText = "Shipping Ledger";
+            document.getElementById('backToCartBtn').classList.remove('hidden');
+            document.getElementById('cartItemsView').classList.add('hidden');
+            document.getElementById('checkoutFormView').classList.remove('hidden');
+        };
+
+        document.getElementById('proceedToCheckoutBtn').onclick = showCheckoutTab;
+        document.getElementById('backToCartBtn').onclick = showCartTab;
+        
+        document.getElementById('viewCart').onclick = () => {
+            document.getElementById('cartDrawer').classList.remove('hidden');
+            showCartTab();
+        };
+        document.getElementById('closeCart').onclick = () => document.getElementById('cartDrawer').classList.add('hidden');
+
+        document.getElementById('paystackSubmitBtn').onclick = (e) => {
+            e.preventDefault();
+            
+            const form = document.getElementById('shippingForm');
+            if(!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const email = document.getElementById('shipEmail').value;
+            const name = document.getElementById('shipName').value;
+            const phone = document.getElementById('shipPhone').value;
+            const state = document.getElementById('shipState').value;
+            const city = document.getElementById('shipCity').value;
+
+            const totalAmount = cart.reduce((s, i) => s + (i.price * i.quantity), 0);
+            const paystack = new PaystackPop();
+            
+            paystack.newTransaction({
+                key: 'pk_test_5b0c077814199b9a84d209bb26592f6dc6ab3860', 
+                email: email,
+                amount: totalAmount * 100, 
+                currency: 'NGN',
+                ref: 'MAYA_' + Math.floor((Math.random() * 1000000000) + 1), 
+                onSuccess: async function(transaction) {
+                    alert('Payment processed successfully! Reference: ' + transaction.reference);
+                    
+                    try {
+                        for (let item of cart) {
+                            const productRef = doc(db, "products", item.id);
+                            await runTransaction(db, async (ctx) => {
+                                const sfDoc = await ctx.get(productRef);
+                                if (!sfDoc.exists()) throw "Product removed from store inventory!";
+                                
+                                let newStock = sfDoc.data().stock - item.quantity;
+                                if (newStock < 0) newStock = 0;
+                                ctx.update(productRef, { stock: newStock });
+                            });
+                        }
+
+                        await addDoc(collection(db, "orders"), {
+                            items: cart,
+                            ref: transaction.reference,
+                            amount: totalAmount,
+                            customerDetails: {
+                                name, email, phone, state, city
+                            },
+                            status: 'paid',
+                            date: new Date()
+                        });
+
+                        localStorage.removeItem('maya_cart');
+                        cart = [];
+                        form.reset();
+                        
+                        await setDoc(doc(db, "active_carts", sessionID), { items: [], total: 0 });
+                        document.getElementById('cartDrawer').classList.add('hidden');
+                        syncCartState();
+                        
+                    } catch (err) {
+                        console.error("Order processing error: ", err);
+                        alert("Database stock encountered an issue during log writes.");
+                    }
+                },
+                onCancel: function() {
+                    alert('Transaction terminated by user.');
+                }
+            });
+        };
+
+        updateCartCountDisplay();
+        updateCartUI();
+        loadProducts();
+    </script>
+</body>
+</html>
